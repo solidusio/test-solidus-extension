@@ -22,7 +22,7 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       env:
@@ -38,7 +38,7 @@ runs:
         rubygems: "latest"
     - name: Restore apt cache
       id: apt-cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: /home/runner/apt/cache
         key: ${{ runner.os }}-apt-${{ inputs.database }}
@@ -77,7 +77,7 @@ runs:
         SOLIDUS_BRANCH: ${{ inputs.solidus-branch }}
       run: |
         bundle exec rake
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       if: failure()
       with:
         name: Screenshots

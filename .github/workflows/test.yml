@@ -58,7 +58,7 @@ jobs:
         ports:
           - 3306:3306
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run extension tests
         uses: solidusio/test-solidus-extension@main
         with:

@@ -153,7 +153,7 @@ jobs:
     env:
       TEST_RESULTS_PATH: coverage/coverage.xml
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run extension tests
         uses: solidusio/test-solidus-extension@main
         with:
@@ -162,7 +162,7 @@ jobs:
           ruby-version: ${{ matrix.ruby-version }}
           solidus-branch: ${{ matrix.solidus-branch }}
       - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         continue-on-error: true
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
