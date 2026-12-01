@@ -33,7 +33,7 @@ jobs:
         database: ${{ fromJSON(inputs.databases) }}
     services:
       postgres:
-        image: postgres:18
+        image: ${{ matrix.database == 'postgresql' && 'postgres:18' || '' }}
         env:
           POSTGRES_HOST_AUTH_METHOD: trust
         options: >-
@@ -44,7 +44,7 @@ jobs:
         ports:
           - 5432:5432
       mysql:
-        image: mysql:8
+        image: ${{ matrix.database == 'mysql' && 'mysql:8' || '' }}
         env:
           MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
         options: >-
